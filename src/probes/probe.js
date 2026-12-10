@@ -30,7 +30,7 @@ async function load() {
         .bind("events", { kind: "ringbuf", btf_struct: "event" })
         .bind("tracked", { kind: "hash" })
         .bind("pending_open", { kind: "hash" })
-        .bind("watched", { kind: "lru-hash-map" })
+        .bind("watched", { kind: "lru_hash" })
         .bind(DATA_SEC, { kind: "data" })
         .start(); // the tracepoints and fentry probes auto-attach
     } catch (err) {
